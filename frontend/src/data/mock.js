@@ -4,8 +4,8 @@ export const companyInfo = {
   name: "Seal Dream",
   tagline: "Creative & Social Media Management Agency",
   slogan: "Sealing Vision into Reality",
-  email: "hello@sealdream.id",
-  phone: "+62 812 3456 7890",
+  email: "sealdream26@gmail.com",
+  phone: "085156867871",
   address: "Jakarta, Indonesia",
   social: {
     instagram: "@sealdream.id",
