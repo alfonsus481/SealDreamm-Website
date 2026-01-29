@@ -188,8 +188,8 @@ body {
 
 /* Selection */
 ::selection {
-  background-color: #ffd1e7;
-  color: #151515;
+  background-color: #d4a84b;
+  color: #0a1628;
 }
 
 /* Scrollbar */
@@ -198,14 +198,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #151515;
+  background: #0a1628;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #ffd1e7;
+  background: #d4a84b;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff84e4;
+  background: #e8c97d;
 }
