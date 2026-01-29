@@ -12,14 +12,6 @@ const iconMap = {
   lightbulb: Lightbulb,
 };
 
-const colorMap = {
-  'mid-purple': 'bg-mid-purple',
-  'mid-pink': 'bg-mid-pink',
-  'light-blue': 'bg-light-blue',
-  'mid-yellow': 'bg-mid-yellow',
-  'mid-orange': 'bg-mid-orange',
-};
-
 const ServicesSection = () => {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -46,8 +38,17 @@ const ServicesSection = () => {
     },
   };
 
+  // Alternating card styles for visual variety
+  const cardStyles = [
+    'bg-midnight text-white',
+    'bg-gold text-midnight',
+    'bg-navy text-white',
+    'bg-charcoal text-white',
+    'bg-midnight-light text-white',
+  ];
+
   return (
-    <section id="services" className="py-24 lg:py-32 bg-black">
+    <section id="services" className="py-24 lg:py-32 bg-midnight">
       <div className="max-w-8xl mx-auto px-4 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -57,13 +58,13 @@ const ServicesSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="service-button bg-mid-pink text-black mb-6 inline-block">
+          <span className="service-button bg-gold text-midnight mb-6 inline-block">
             Layanan Kami
           </span>
-          <h2 className="section-heading text-light-pink mb-4">
+          <h2 className="section-heading text-white mb-4">
             Solusi Lengkap untuk Brand Anda
           </h2>
-          <p className="body-large text-grey max-w-2xl mx-auto">
+          <p className="body-large text-slate-light max-w-2xl mx-auto">
             Kami menyediakan layanan komprehensif untuk membantu brand Anda tumbuh dan berkembang di era digital.
           </p>
         </motion.div>
@@ -76,25 +77,41 @@ const ServicesSection = () => {
           viewport={{ once: true, margin: "-100px" }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {services.map((service) => {
+          {services.map((service, index) => {
             const IconComponent = iconMap[service.icon];
+            const isGoldCard = index === 1;
             return (
               <motion.div
                 key={service.id}
                 variants={itemVariants}
                 whileHover={{ y: -8, transition: { duration: 0.2 } }}
                 className={clsx(
-                  'project-card p-8 rounded-lg cursor-pointer group',
-                  colorMap[service.color]
+                  'project-card p-8 rounded-lg cursor-pointer group border',
+                  cardStyles[index],
+                  isGoldCard ? 'border-gold-dark' : 'border-gold/20'
                 )}
               >
-                <div className="w-14 h-14 rounded-full bg-black/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  {IconComponent && <IconComponent size={28} className="text-black" />}
+                <div className={clsx(
+                  'w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300',
+                  isGoldCard ? 'bg-midnight/20' : 'bg-gold/20'
+                )}>
+                  {IconComponent && (
+                    <IconComponent 
+                      size={28} 
+                      className={isGoldCard ? 'text-midnight' : 'text-gold'} 
+                    />
+                  )}
                 </div>
-                <h3 className="card-heading text-black mb-3 group-hover:underline">
+                <h3 className={clsx(
+                  'card-heading mb-3 group-hover:underline',
+                  isGoldCard ? 'text-midnight' : 'text-white'
+                )}>
                   {service.title}
                 </h3>
-                <p className="body-medium text-black/70">
+                <p className={clsx(
+                  'body-medium',
+                  isGoldCard ? 'text-midnight/70' : 'text-slate-light'
+                )}>
                   {service.description}
                 </p>
               </motion.div>
