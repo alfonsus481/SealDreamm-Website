@@ -37,7 +37,7 @@ const Header = () => {
       className={clsx(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
         isScrolled
-          ? 'bg-black/90 backdrop-blur-md py-4'
+          ? 'bg-midnight/95 backdrop-blur-md py-4 shadow-lg'
           : 'bg-transparent py-6'
       )}
     >
@@ -51,7 +51,7 @@ const Header = () => {
             transition={{ duration: 0.5 }}
             className="flex items-center gap-2"
           >
-            <span className="font-display text-2xl md:text-3xl font-bold text-light-pink uppercase tracking-tight">
+            <span className="font-display text-2xl md:text-3xl font-bold text-gold uppercase tracking-tight">
               {companyInfo.name}
             </span>
           </motion.a>
@@ -65,7 +65,7 @@ const Header = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.1 }}
                 onClick={() => scrollToSection(link.href)}
-                className="nav-link text-light-pink hover:text-white transition-colors duration-150 font-sans text-base"
+                className="nav-link text-white hover:text-gold transition-colors duration-150 font-sans text-base"
               >
                 {link.label}
               </motion.button>
@@ -75,7 +75,7 @@ const Header = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, delay: 0.5 }}
               onClick={() => scrollToSection('#contact')}
-              className="cta-button bg-light-pink text-black hover:bg-white"
+              className="cta-button bg-gold text-midnight hover:bg-gold-light"
             >
               Mulai Sekarang
             </motion.button>
@@ -84,7 +84,7 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-light-pink hover:text-white transition-colors p-2"
+            className="md:hidden text-gold hover:text-gold-light transition-colors p-2"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -99,7 +99,7 @@ const Header = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-black/95 backdrop-blur-md"
+            className="md:hidden bg-midnight/98 backdrop-blur-md border-t border-gold/20"
           >
             <nav className="flex flex-col items-center gap-6 py-8">
               {navLinks.map((link, index) => (
@@ -109,7 +109,7 @@ const Header = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.05 }}
                   onClick={() => scrollToSection(link.href)}
-                  className="text-light-pink hover:text-white transition-colors text-lg font-sans"
+                  className="text-white hover:text-gold transition-colors text-lg font-sans"
                 >
                   {link.label}
                 </motion.button>
@@ -119,7 +119,7 @@ const Header = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3, delay: 0.3 }}
                 onClick={() => scrollToSection('#contact')}
-                className="cta-button bg-light-pink text-black hover:bg-white mt-4"
+                className="cta-button bg-gold text-midnight hover:bg-gold-light mt-4"
               >
                 Mulai Sekarang
               </motion.button>
