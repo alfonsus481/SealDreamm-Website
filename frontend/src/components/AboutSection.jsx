@@ -24,7 +24,7 @@ const AboutSection = () => {
   };
 
   return (
-    <section id="about" className="py-24 lg:py-32 bg-white">
+    <section id="about" className="py-24 lg:py-32 bg-off-white">
       <div className="max-w-8xl mx-auto px-4 lg:px-8">
         <motion.div
           variants={containerVariants}
@@ -35,13 +35,13 @@ const AboutSection = () => {
         >
           {/* About Us */}
           <motion.div variants={itemVariants}>
-            <span className="service-button bg-light-pink text-black mb-6 inline-block">
+            <span className="service-button bg-gold text-midnight mb-6 inline-block">
               Tentang Kami
             </span>
-            <h2 className="section-heading text-black mb-6">
+            <h2 className="section-heading text-charcoal mb-6">
               Creative Agency yang Memahami Brand Anda
             </h2>
-            <p className="body-large text-dark-grey leading-relaxed">
+            <p className="body-large text-charcoal-light leading-relaxed">
               {aboutUs.description}
             </p>
           </motion.div>
@@ -51,15 +51,15 @@ const AboutSection = () => {
             {/* Vision Card */}
             <motion.div
               variants={itemVariants}
-              className="project-card bg-mid-purple p-8 rounded-lg"
+              className="project-card bg-midnight p-8 rounded-lg"
             >
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-black/10 flex items-center justify-center flex-shrink-0">
-                  <Eye size={24} className="text-black" />
+                <div className="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+                  <Eye size={24} className="text-gold" />
                 </div>
                 <div>
-                  <h3 className="card-heading text-black mb-3">{vision.title}</h3>
-                  <p className="body-medium text-black/70">{vision.description}</p>
+                  <h3 className="card-heading text-white mb-3">{vision.title}</h3>
+                  <p className="body-medium text-slate-light">{vision.description}</p>
                 </div>
               </div>
             </motion.div>
@@ -67,21 +67,21 @@ const AboutSection = () => {
             {/* Mission Card */}
             <motion.div
               variants={itemVariants}
-              className="project-card bg-light-yellow p-8 rounded-lg"
+              className="project-card bg-navy p-8 rounded-lg"
             >
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-black/10 flex items-center justify-center flex-shrink-0">
-                  <Target size={24} className="text-black" />
+                <div className="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+                  <Target size={24} className="text-gold" />
                 </div>
                 <div>
-                  <h3 className="card-heading text-black mb-4">Misi</h3>
+                  <h3 className="card-heading text-white mb-4">Misi</h3>
                   <ul className="space-y-3">
                     {missions.map((mission, index) => (
                       <li key={index} className="flex items-start gap-3">
-                        <span className="w-6 h-6 rounded-full bg-black text-white text-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-full bg-gold text-midnight text-sm flex items-center justify-center flex-shrink-0 mt-0.5 font-semibold">
                           {index + 1}
                         </span>
-                        <span className="body-medium text-black/80">{mission}</span>
+                        <span className="body-medium text-slate-light">{mission}</span>
                       </li>
                     ))}
                   </ul>
