@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Instagram, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import { Instagram, Linkedin, Mail, ArrowUp, FileDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { companyInfo } from '../data/mock';
 
 const Footer = () => {
@@ -14,7 +15,7 @@ const Footer = () => {
     <footer className="bg-charcoal-dark border-t border-gold/10">
       <div className="max-w-8xl mx-auto px-4 lg:px-8">
         {/* Main Footer */}
-        <div className="py-16 grid md:grid-cols-3 gap-12">
+        <div className="py-16 grid md:grid-cols-4 gap-12">
           {/* Brand */}
           <div>
             <motion.span
@@ -94,6 +95,18 @@ const Footer = () => {
                 </span>
               </li>
             </ul>
+          </div>
+
+          {/* Download */}
+          <div>
+            <h4 className="card-heading text-white mb-6">Download</h4>
+            <Link
+              to="/company-profile"
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gold text-midnight font-medium hover:bg-gold-light transition-colors"
+            >
+              <FileDown size={18} />
+              Company Profile PDF
+            </Link>
           </div>
         </div>
 
