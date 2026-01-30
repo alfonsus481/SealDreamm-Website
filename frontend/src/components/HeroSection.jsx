@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles } from 'lucide-react';
+import { ArrowDown, Sparkles, FileDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { companyInfo } from '../data/mock';
 
 const HeroSection = () => {
@@ -97,12 +98,13 @@ const HeroSection = () => {
               >
                 Pelajari Lebih Lanjut
               </button>
-              <button
-                onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-                className="cta-button bg-transparent text-gold border-gold hover:bg-gold/10"
+              <Link
+                to="/company-profile"
+                className="cta-button bg-transparent text-gold border-gold hover:bg-gold/10 flex items-center gap-2"
               >
-                Hubungi Kami
-              </button>
+                <FileDown size={18} />
+                Download Company Profile
+              </Link>
             </motion.div>
           </div>
 
